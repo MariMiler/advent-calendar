@@ -5,7 +5,7 @@
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var path = location.pathname.replace(/\/+$/, '');
   // the real site lives at "/" – any other path that still reaches this page is the secret redirect
-  var wanted = (path !== '' && !/\/index\.html$/.test(path)) || (local && /[?&]creator\b/.test(location.search));
+  var wanted = (path !== '' && path !== '/advent-calendar' && !/\/index\.html$/.test(path)) || (local && /[?&]creator\b/.test(location.search));
   if (!wanted) return;
   g.__creatorRequested = true;   // main.js will not start the visitor flow, so visitor progress is never touched
   var TK = 'kacperkowo.creator.token';
